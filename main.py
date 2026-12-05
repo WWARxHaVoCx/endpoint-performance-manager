@@ -4,7 +4,8 @@ from system_info import (
     get_computer_name,
     get_os_version,
     get_cpu_model,
-    get_logical_cpu_count,
+    get_logical_cpu_count,  
+    get_display_adapters, 
 )
 
 # Create the main window and set its starting size
@@ -38,6 +39,14 @@ cpu_label.pack(padx=24, pady=4, anchor="w")
 # Display the CPU model above the logical processor count
 model_label = ctk.CTkLabel(app, text=f"CPU model: {get_cpu_model()}")
 model_label.pack(padx=24, pady=4, anchor="w")
+
+# Display each adapter alongside its installed driver version
+for adapter in get_display_adapters():
+    name = adapter.get("Name") or "Unknown adapter"
+    driver = adapter.get("DriverVersion") or "Unknown"
+
+    adapter_label = ctk.CTkLabel(app, text=f"{name} | Driver: {driver}")
+    adapter_label.pack(padx=24, pady=4, anchor="w")
 
 # Keep the window open and respond to user input
 app.mainloop()

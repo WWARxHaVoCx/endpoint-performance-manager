@@ -1,9 +1,12 @@
 # system_info.py
 
 # Load Python's tools for reading system information
+import json
+import os
 import platform
 import socket
-import os
+import subprocess
+
 
 
 # Get the name of the computer running the app
@@ -54,5 +57,31 @@ def get_cpu_model() -> str:
             return model.strip() or "Unknown"
     except OSError:
         return "Unknown"
+
+# Read the display adapter names and installed driver versions on Windows
+def get_display_adapters() -> list[dict]:
+    if platform.system() != "Windows":
+        return []
+
+    # Return a JSON list even when Windows finds only one adapter
+    command = (
+        "$ErrorActionPreference = 'Stop'; "
+        "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; "
+        "$adapters = @(Get-CimInstance -ClassName Win32_VideoController | "
+        "Select-Object Name, DriverVersion); "
+        "ConvertTo-Json -InputObject $adapters -Compress"
+    )
+
+    result = subprocess.run(
+        ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command],
+        capture_output=True,
+        encoding="utf-8-sig",
+        check=True,
+        timeout=15,
+    )
+
+    # Turn PowerShell's JSON output into a Python list
+    return json.loads(result.stdout)
+
 
     
