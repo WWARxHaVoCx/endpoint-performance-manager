@@ -38,3 +38,21 @@ def get_os_version() -> str:
 # Read the number of logical processors reported by the operating system
 def get_logical_cpu_count() -> int | None:
     return os.cpu_count()
+
+# Read the CPU model reported by Windows
+def get_cpu_model() -> str:
+    if platform.system() != "Windows":
+        return "Unavailable on this OS"
+
+    # Load the Windows registry module only when running on Windows
+    import winreg
+
+    key_path = r"HARDWARE\DESCRIPTION\System\CentralProcessor\0"
+    try:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, key_path) as key:
+            model, _ = winreg.QueryValueEx(key, "ProcessorNameString")
+            return model.strip() or "Unknown"
+    except OSError:
+        return "Unknown"
+
+    
