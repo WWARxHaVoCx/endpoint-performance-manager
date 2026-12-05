@@ -1,0 +1,35 @@
+# system_info.py
+
+# Load Python's tools for reading system information
+import platform
+import socket
+
+
+# Get the name of the computer running the app
+def get_computer_name() -> str:
+    return socket.gethostname()
+
+
+# Detect the operating system on the computer running the app
+def get_os_version() -> str:
+    system = platform.system()
+
+    # Windows: show the release and build number
+    if system == "Windows":
+        release, version, _, _ = platform.win32_ver()
+        return f"Windows {release} ({version})"
+
+    # macOS: Python reports "Darwin", so display the familiar name
+    if system == "Darwin":
+        version = platform.mac_ver()[0]
+        return f"macOS {version}"
+
+    # Linux: show the distribution name and version when available
+    if system == "Linux":
+        try:
+            return platform.freedesktop_os_release().get("PRETTY_NAME") or "Linux"
+        except OSError:
+            return "Linux"
+
+    # Fall back to the name Python detected
+    return system or "Unknown"
