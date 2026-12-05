@@ -3,6 +3,7 @@
 # Load Python's tools for reading system information
 import platform
 import socket
+import os
 
 
 # Get the name of the computer running the app
@@ -33,3 +34,7 @@ def get_os_version() -> str:
 
     # Fall back to the name Python detected
     return system or "Unknown"
+
+# Read the number of logical processors reported by the operating system
+def get_logical_cpu_count() -> int | None:
+    return os.cpu_count()

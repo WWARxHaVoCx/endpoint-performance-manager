@@ -1,7 +1,6 @@
 # Load the GUI toolkit and our system information functions
 import customtkinter as ctk
-from system_info import get_computer_name, get_os_version
-
+from system_info import get_computer_name, get_os_version, get_logical_cpu_count
 # Create the main window and set its starting size
 app = ctk.CTk()
 app.title("Endpoint Performance Manager")
@@ -22,6 +21,13 @@ computer_label.pack(padx=24, pady=4, anchor="w")
 # Display the OS release and version below the computer name
 os_label = ctk.CTkLabel(app, text=f"Operating system: {get_os_version()}")
 os_label.pack(padx=24, pady=4, anchor="w")
+
+# Show the logical processor count, or "Unknown" if it is unavailable
+cpu_count = get_logical_cpu_count()
+cpu_text = str(cpu_count) if cpu_count is not None else "Unknown"
+
+cpu_label = ctk.CTkLabel(app, text=f"Logical processors: {cpu_text}")
+cpu_label.pack(padx=24, pady=4, anchor="w")
 
 # Keep the window open and respond to user input
 app.mainloop()
